@@ -15,6 +15,6 @@ class Post(Base):
     title = Column(String)
     content = Column(Text)
     category_id = Column(Integer, ForeignKey("categories.id"))
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=datetime.now)
     
     category = relationship("Category", back_populates="posts")
