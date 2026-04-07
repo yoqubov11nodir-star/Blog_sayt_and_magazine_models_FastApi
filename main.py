@@ -1,15 +1,17 @@
 from fastapi import FastAPI
-from products.urls import router as product_router
-from users.urls import router as user_router
-from database import Base, engine
-
-app = FastAPI()
+from database import engine, Base
+from blog.router import router as blog_router
+from shop.router import router as shop_router
+import blog.models as blog_models
+import shop.models as shop_models
 
 Base.metadata.create_all(bind=engine)
 
-app.include_router(router=product_router)
-app.include_router(router=user_router)
+app = FastAPI(title="Api project")
 
-@app.get('/')
-async def index():
-    return {'message': 'Home page'}
+app.include_router(blog_router)
+app.include_router(shop_router)
+
+@app.get("/")
+def home():
+    return {"status": "Hammasi joyida. /docs ga o'tib tekshiring."}
