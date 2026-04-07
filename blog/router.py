@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-router = APIRouter(prefix="/blog", tags=["Blog"])
+router = APIRouter(prefix="/blog")
 
 @router.get("/posts")
 def get_posts():
